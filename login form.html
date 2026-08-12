@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #667eea;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #764ba2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2 style="text-align:center">Login</h2>
+    <form onsubmit="checkLogin(event)">
+      <input type="text" id="user" placeholder="Enter Username" required>
+      <input type="password" id="pass" placeholder="Enter Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    function checkLogin(e) {
+      e.preventDefault();
+      let u = document.getElementById("user").value;
+      let p = document.getElementById("pass").value;
+      
+      if(u == "admin" && p == "1234") {
+        alert("Login Successful! Welcome " + u);
+      } else {
+        alert("Wrong Username or Password");
+      }
+    }
+  </script>
+
+</body>
+</html>
